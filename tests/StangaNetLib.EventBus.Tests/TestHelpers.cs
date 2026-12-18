@@ -95,6 +95,29 @@ internal sealed class FakeJobScheduler : IJobScheduler
         return Task.FromResult(_scheduleOverride ?? Result<string>.Success("fake-job-1"));
     }
 
+    public Task<Result<string>> EnqueueAsync<TJob, TArgs>(
+        TArgs args,
+        string idempotencyKey,
+        CancellationToken cancellationToken = default)
+        where TJob : class, IBackgroundJob<TArgs>
+        => EnqueueAsync<TJob, TArgs>(args, cancellationToken);
+
+    public Task<Result<string>> ScheduleAsync<TJob, TArgs>(
+        TArgs args,
+        TimeSpan delay,
+        string idempotencyKey,
+        CancellationToken cancellationToken = default)
+        where TJob : class, IBackgroundJob<TArgs>
+        => ScheduleAsync<TJob, TArgs>(args, delay, cancellationToken);
+
+    public Task<Result<string>> ScheduleAtAsync<TJob, TArgs>(
+        TArgs args,
+        DateTimeOffset runAt,
+        string idempotencyKey,
+        CancellationToken cancellationToken = default)
+        where TJob : class, IBackgroundJob<TArgs>
+        => ScheduleAtAsync<TJob, TArgs>(args, runAt, cancellationToken);
+
     public Result AddOrUpdateRecurring<TJob, TArgs>(string jobId, TArgs args, string cronExpression)
         where TJob : class, IBackgroundJob<TArgs>
         => Result.Success();

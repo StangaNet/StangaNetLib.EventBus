@@ -13,6 +13,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Security: lift transitive Newtonsoft.Json 11.0.1 (via Jobs/Hangfire.Core) above GHSA-5crp-9r3c-p9vr -->
+    <PackageReference Include="Newtonsoft.Json" />
     <PackageReference Include="StangaNetLib.Core" />
     <PackageReference Include="StangaNetLib.Concurrency" />
     <PackageReference Include="StangaNetLib.Jobs" />
