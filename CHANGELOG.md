@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [1.0.2] - 2026-12-18
+
+### Security
+- Pin transitive `Newtonsoft.Json` to 13.0.4 (GHSA-5crp-9r3c-p9vr).
+
+### Changed
+- Update dependencies: `Microsoft.Extensions.Logging.Abstractions` 8.0.2 → 8.0.3, `RabbitMQ.Client` 7.0.0 → 7.3.1, `StangaNetLib.Concurrency` 1.0.0 → 1.0.2, `StangaNetLib.Core` 1.0.0 → 1.0.1, `StangaNetLib.Jobs` 1.0.0 → 1.1.1.
+- Update test dependencies and align repository tooling (EditorConfig, .gitattributes, .gitignore, Directory.Build.props).
+
 ## [1.0.1] - 2026-10-23
 
 ### Changed
@@ -26,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Depends on `StangaNetLib.Core` 1.0.0, `StangaNetLib.Concurrency` 1.0.0, `StangaNetLib.Jobs` 1.0.0; Microsoft.Extensions.* pinned to 8.x.
 - CI via shared StangaNet reusable workflow (push / PR / manual; publish outside PRs).
 
-[Unreleased]: https://github.com/StangaNet/StangaNetLib.EventBus/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/StangaNet/StangaNetLib.EventBus/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/StangaNet/StangaNetLib.EventBus/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/StangaNet/StangaNetLib.EventBus/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/StangaNet/StangaNetLib.EventBus/releases/tag/v1.0.0
